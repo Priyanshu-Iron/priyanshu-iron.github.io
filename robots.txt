@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://priyanshu-iron.github.io/sitemap.xml
+Sitemap: https://priyanshu-iron.github.io/india-metro-fuel-price-api/sitemap.xml
