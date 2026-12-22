@@ -156,4 +156,20 @@ td:last-child { font-weight: 600; white-space: nowrap; }
   .switch p { margin: 1rem 0 0; flex-basis: 100%; }
   th:nth-child(2), td:nth-child(2) { display: none; }
 }
+/* Motion */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .waiting { clip-path: inset(0 0 100% 0); }
+  .chart .waiting { clip-path: inset(0 100% 0 0); }
+  .revealed { animation: scan .9s cubic-bezier(.6, 0, .2, 1) both; }
+  .phones img + img.revealed { animation-delay: .15s; }
+  .chart .revealed { animation: draw 1.8s cubic-bezier(.5, 0, .3, 1) both; }
+  .switch button { transition: background-color .2s, color .2s; }
+  a { transition: text-decoration-color .2s; }
+}
+@keyframes scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.value { display: inline-block; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
