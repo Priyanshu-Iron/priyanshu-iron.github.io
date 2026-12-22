@@ -140,8 +140,7 @@ td:last-child { font-weight: 600; white-space: nowrap; }
 .chart .years { display: flex; justify-content: space-between; padding-top: .5rem; }
 .chart figcaption { padding-bottom: 1rem; }
 
-.more-title { margin-top: 5rem; }
-.more { display: grid; gap: 1.75rem 2rem; margin-top: 1.5rem; }
+.more { display: grid; gap: 1.75rem 2rem; margin-top: clamp(3.5rem, 6vw, 5rem); }
 .more a { display: block; width: fit-content; font-weight: 600; }
 
 .contact { margin-top: 1.5rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
