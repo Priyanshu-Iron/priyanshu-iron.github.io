@@ -42,8 +42,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 
 .top, main { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
 .top { padding-block: 1.5rem; }
-.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
-.top a { text-decoration: none; padding-block: .35rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.top a { text-decoration: none; padding-block: .55rem; }
 .top a:hover { text-decoration: underline; }
 
 /* Introduction: a sheet of paper with its fields marked */
@@ -101,6 +101,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
   color: inherit;
   background: none;
   border: 1.5px solid var(--ink);
+  min-height: 2.75rem;
   padding: .45rem 1.1rem;
   cursor: pointer;
 }
@@ -129,7 +130,7 @@ thead th { padding-top: 1.4rem; }
 tbody tr:last-child td { padding-bottom: 1.4rem; }
 td:last-child { font-weight: 600; white-space: nowrap; }
 
-.project { display: grid; gap: 1.5rem 2rem; margin-top: 3.5rem; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2rem; margin-top: 3.5rem; }
 .project p { margin-top: .6rem; max-width: 34rem; }
 .links, .contact { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 1.25rem; }
@@ -147,7 +148,7 @@ td:last-child { font-weight: 600; white-space: nowrap; }
 
 @media (min-width: 52rem) {
   .rows > * { grid-template-columns: 1fr 2fr; }
-  .project { grid-template-columns: 1fr 2fr; margin-top: 5rem; }
+  .project { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-top: 5rem; }
   .more { grid-template-columns: 1fr 1fr; }
   .more li { max-width: 30rem; }
 }
