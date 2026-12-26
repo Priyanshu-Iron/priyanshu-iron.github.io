@@ -1,7 +1,6 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#sections');
-menu.hidden = false;
 const setOpen = (open) => menu.setAttribute('aria-expanded', String(open));
 menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', () => setOpen(false));
@@ -30,7 +29,6 @@ profile.split(/("[a-zA-Z]+"(?=:))/g).forEach((part, index) => {
 const visual = document.querySelector('.visual');
 const canvas = visual.querySelector('canvas');
 const buttons = visual.querySelectorAll('.switch button');
-visual.hidden = false;
 for (const button of buttons) {
   button.addEventListener('click', () => {
     const showData = button.dataset.show === 'as-data';

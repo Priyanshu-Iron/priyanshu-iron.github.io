@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Priyanshu Kumar Singh, AI Engineer in Noida, India</title>
-<meta name="description" content="Priyanshu Kumar Singh is an AI engineer in Noida, India, building RAG systems, AI agents, document processing and computer vision with Python.">
+<meta name="description" content="Explore the work and open-source projects of Priyanshu Kumar Singh, an AI engineer in Noida, India, specializing in RAG, AI agents and computer vision.">
 <meta name="google-site-verification" content="s76grlusb_Mj4nvR4UOFkgBYcufvFwn0y_0bBl2i5DM">
 <meta name="author" content="Priyanshu Kumar Singh">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -29,16 +29,20 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.visual, .menu { display: none; } .top nav#sections { display: flex; }</style></noscript>
 <script type="application/ld+json" id="person">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
+  "name": "Priyanshu Kumar Singh, AI Engineer in Noida, India",
+  "inLanguage": "en",
+  "description": "AI engineering work and open-source projects in document processing, retrieval-augmented generation, speech and computer vision.",
   "url": "https://priyanshu-iron.github.io/",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://priyanshu-iron.github.io/#person",
     "name": "Priyanshu Kumar Singh",
-    "alternateName": ["Priyanshu Singh", "Priyanshu-Iron"],
+    "alternateName": ["Priyanshu Singh", "Priyanshu-Iron", "priyanshuxsing"],
     "jobTitle": "AI Engineer",
     "address": { "@type": "PostalAddress", "addressLocality": "Noida", "addressCountry": "IN" },
     "worksFor": { "@type": "Organization", "name": "Nippon Data Systems" },
@@ -69,7 +73,7 @@
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Priyanshu Kumar Singh, home">PKS<span>.</span></a>
-  <button class="menu" type="button" aria-controls="sections" aria-expanded="false" hidden>Menu
+  <button class="menu" type="button" aria-controls="sections" aria-expanded="false">Menu
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
   </button>
   <nav id="sections" aria-label="Sections">
@@ -95,7 +99,7 @@
         <a href="mailto:ps2894944@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
       </div>
     </div>
-    <div class="visual" hidden>
+    <div class="visual">
       <div class="stage">
         <canvas width="1100" height="900" aria-hidden="true"></canvas>
         <pre id="as-data" tabindex="0" aria-label="Profile as structured data" hidden></pre>
@@ -118,7 +122,7 @@
     <div class="rows">
       <article>
         <h3>Newton WorkAI</h3>
-        <p>A chat assistant that answers questions and takes actions across ERP, CRM, HR and IT service systems, in more than 50 languages. I built its document search (RAG), which cites its sources, its natural language to SQL agent, and the LangGraph orchestrator that calls live ERP tools.</p>
+        <p>A chat assistant that answers questions and takes actions across ERP, CRM, HR and IT service systems, in more than 50 languages. I built the retrieval-augmented generation (RAG) system that cites source documents in answers. I also built the agent that translates questions into SQL and the LangGraph orchestrator that calls live ERP tools.</p>
       </article>
       <article>
         <h3>Newton ProcessAI</h3>
@@ -149,9 +153,9 @@
 
   <section id="projects">
     <h2>AI and ML projects</h2>
-    <p class="lead">Language models, speech and computer vision. The code for all of them is public.</p>
+    <p class="lead">My open-source AI projects cover meeting transcription, on-device voice cloning and real-time object tracking.</p>
 
-    <article class="project">
+    <article class="project" id="saarai">
       <div>
         <h3>SaarAI</h3>
         <p>A meeting assistant for calls that mix Hindi and English. It transcribes with Deepgram, then uses LangChain to write the minutes, decisions and next steps. Saar is Hindi for essence.</p>
@@ -160,7 +164,7 @@
       <img src="img/saarai-meeting-summary.webp" width="1360" height="659" loading="lazy" alt="SaarAI home page, with a mixed Hindi and English transcript beside the decisions drawn from it.">
     </article>
 
-    <article class="project">
+    <article class="project" id="voicetwin">
       <div>
         <h3>VoiceTwin</h3>
         <p>An Android app that clones your voice in Hindi, English and Hinglish, entirely on the phone. It asks for spoken consent before it makes a voice, and watermarks every clip.</p>
@@ -181,9 +185,9 @@
 
   <section id="side-projects">
     <h2>Side projects</h2>
-    <p class="lead">Things I build out of curiosity, also with public code.</p>
+    <p class="lead">My side projects include an Android camera, an interactive star map and an API for fuel prices in India.</p>
 
-    <article class="project">
+    <article class="project" id="edgecam">
       <div>
         <h3>EdgeCam</h3>
         <p>An Android camera that shoots a burst of RAW frames and merges them on the phone into one cleaner photo, with HDR, Night, Super Res and Astro modes. Written in Kotlin, C++ and Halide.</p>
@@ -192,7 +196,7 @@
       <img src="img/edgecam-screens.webp" width="1500" height="741" loading="lazy" alt="Four EdgeCam screens: HDR, Night and Astro camera modes, and settings.">
     </article>
 
-    <article class="project">
+    <article class="project" id="exosky">
       <div>
         <h3>Exosky</h3>
         <p>See the night sky from thousands of real planets around other stars, draw your own constellations, and print a star chart. Built with React and Three.js on NASA and ESA Gaia data.</p>
@@ -201,11 +205,11 @@
       <img src="img/exosky-star-map.webp" width="1360" height="850" loading="lazy" alt="Exosky showing the stars as seen from the planet TRAPPIST-1 e, with our own Sun circled.">
     </article>
 
-    <article class="project">
+    <article class="project" id="fuel-prices">
       <div>
         <h3>India Metro Fuel Prices</h3>
         <p>Petrol and diesel prices for Delhi, Mumbai, Chennai and Kolkata, every day since 2017. It turns a long government PDF into a website, open data files and a REST API, and updates itself.</p>
-        <p class="links"><a href="https://priyanshu-iron.github.io/india-metro-fuel-price-api/">See today’s prices</a> <a href="https://github.com/Priyanshu-Iron/india-metro-fuel-price-api">Fuel prices code</a></p>
+        <p class="links"><a href="https://priyanshu-iron.github.io/india-metro-fuel-price-api/">See today’s fuel prices</a> <a href="https://github.com/Priyanshu-Iron/india-metro-fuel-price-api">Fuel prices code</a></p>
       </div>
       <figure class="chart">
         <figcaption>Petrol in Delhi, from ₹65.48 to ₹102.12 a litre</figcaption>
