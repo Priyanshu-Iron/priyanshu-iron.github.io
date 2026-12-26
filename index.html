@@ -19,13 +19,13 @@
 <meta property="og:image" content="https://priyanshu-iron.github.io/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sentence introducing Priyanshu Kumar Singh, with each fact boxed and labelled.">
+<meta property="og:image:alt" content="Priyanshu Kumar Singh, AI engineer in Noida, India, beside a blue knot made of dots.">
 <meta property="profile:first_name" content="Priyanshu">
 <meta property="profile:last_name" content="Singh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@priyanshuxsing">
-<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f2122" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -56,32 +56,58 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.3 9H7.6V20H4.3ZM6 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 1 0 6 4Zm4 5v11h3.3v-5.5c0-3.4 3.85-3.7 3.85 0V20h3.3v-6.5c0-5.2-5.2-5.8-7.2-3.1V9Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M2 2h5.8L22 22h-5.8ZM21 2l-7.8 8.8M3 22l7.8-8.8"/></symbol>
+</svg>
 
 <header class="top">
-  <nav aria-label="Sections">
+  <a class="brand" href="#top" aria-label="Priyanshu Kumar Singh, home">PKS<span>.</span></a>
+  <button class="menu" type="button" aria-controls="sections" aria-expanded="false" hidden>Menu
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+  </button>
+  <nav id="sections" aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#projects">AI projects</a>
     <a href="#side-projects">Side projects</a>
     <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact">Contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 </header>
 
 <main id="main">
   <section class="intro" aria-label="Introduction">
-    <div class="sheet">
-      <div id="as-text">
-        <h1>I’m <span class="field" data-field="name">Priyanshu Kumar Singh</span>, an <span class="field" data-field="jobTitle">AI engineer</span> in <span class="field" data-field="address">Noida, India</span>.</h1>
-        <p>At <span class="field" data-field="worksFor">Nippon Data Systems</span> I build software that <span class="field" data-field="knowsAbout">reads documents</span>, answers questions from company data, and watches cameras for safety.</p>
+    <div id="as-text">
+      <p class="status">Open to AI engineering roles</p>
+      <h1>Priyanshu<br> Kumar Singh<span>.</span></h1>
+      <p class="role">AI Engineer <span><svg aria-hidden="true"><use href="#pin"/></svg>Noida, India</span></p>
+      <p class="bio">At <strong>Nippon Data Systems</strong>, I build AI that reads documents, answers questions from company data, and monitors workplace safety.</p>
+      <div class="social">
+        <a href="https://github.com/Priyanshu-Iron"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/priyanshu-singh-3a6777212/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+        <a href="https://x.com/priyanshuxsing" aria-label="X, @priyanshuxsing"><svg aria-hidden="true"><use href="#x"/></svg></a>
+        <a href="mailto:ps2894944@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
       </div>
-      <pre id="as-data" tabindex="0" aria-label="The same introduction as structured data" hidden></pre>
     </div>
-    <div class="switch" role="group" aria-label="Show the introduction as" hidden>
-      <button type="button" aria-pressed="true" data-show="as-text">Sentence</button>
-      <button type="button" aria-pressed="false" data-show="as-data">Data</button>
-      <p>The boxes mark what a search engine reads from this page. Turning text into fields is also my day job.</p>
+    <div class="visual" hidden>
+      <div class="stage">
+        <canvas width="1100" height="900" aria-hidden="true"></canvas>
+        <pre id="as-data" tabindex="0" aria-label="Profile as structured data" hidden></pre>
+      </div>
+      <div class="switch" role="group" aria-label="Profile display">
+        <button type="button" aria-pressed="true" data-show="visual">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>Visual
+        </button>
+        <button type="button" aria-pressed="false" data-show="as-data">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H7q-2 0-2 2v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></svg>Profile JSON
+        </button>
+      </div>
     </div>
   </section>
 
@@ -229,6 +255,7 @@
     </p>
   </section>
 </main>
+<footer>Priyanshu Kumar Singh <a href="#top">Back to top ↑</a></footer>
 <script src="script.js" defer></script>
 </body>
 </html>

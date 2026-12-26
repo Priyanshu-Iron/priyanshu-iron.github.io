@@ -1,64 +1,95 @@
-// The "Data" view prints the same JSON-LD that search engines read from this page.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#sections');
+menu.hidden = false;
+const setOpen = (open) => menu.setAttribute('aria-expanded', String(open));
+menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', () => setOpen(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setOpen(false);
+    menu.focus();
+  }
+});
+
+// Print the same profile fields that search engines read from the page.
 const person = JSON.parse(document.getElementById('person').textContent).mainEntity;
 const shown = ['name', 'jobTitle', 'address', 'worksFor', 'knowsAbout', 'sameAs'];
-const text = document.getElementById('as-text');
 const data = document.getElementById('as-data');
-data.textContent = JSON.stringify(person, shown.concat('addressLocality', 'addressCountry'), 2);
-
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-
-// Pair each boxed field in the sentence with its value in the data
-const values = {
-  name: person.name,
-  jobTitle: person.jobTitle,
-  address: person.address.addressLocality,
-  worksFor: person.worksFor.name,
-  knowsAbout: person.knowsAbout[0],
-};
-const pairs = [...text.querySelectorAll('.field')].map((field) => {
-  const value = document.createElement('span');
-  value.className = 'value';
-  for (const node of data.childNodes) {
-    const quoted = JSON.stringify(values[field.dataset.field]);
-    const at = node.nodeType === Node.TEXT_NODE ? node.data.indexOf(quoted) : -1;
-    if (at < 0) continue;
-    const range = document.createRange();
-    range.setStart(node, at);
-    range.setEnd(node, at + quoted.length);
-    range.surroundContents(value);
-    break;
+const profile = JSON.stringify(person, shown.concat('addressLocality', 'addressCountry'), 2);
+profile.split(/("[a-zA-Z]+"(?=:))/g).forEach((part, index) => {
+  if (index % 2) {
+    const key = document.createElement('span');
+    key.textContent = part;
+    data.append(key);
+  } else {
+    data.append(part);
   }
-  return { field, value };
 });
-const nameParts = (side) => {
-  for (const pair of pairs) {
-    pair.field.style.viewTransitionName = '';
-    pair.value.style.viewTransitionName = '';
-    if (side) pair[side].style.viewTransitionName = `part-${pair.field.dataset.field}`;
-  }
-};
 
-const group = document.querySelector('.switch');
-const show = (view) => {
-  data.hidden = view !== 'as-data';
-  text.classList.toggle('away', view === 'as-data');
-  for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.show === view);
-};
-let latest;
-group.hidden = false;
-group.addEventListener('click', ({ target }) => {
-  const view = target.dataset.show;
-  if (!view || target.getAttribute('aria-pressed') === 'true') return;
-  if (!document.startViewTransition || calm.matches) return show(view);
-  nameParts(data.hidden ? 'field' : 'value');
-  const move = document.startViewTransition(() => {
-    show(view);
-    nameParts(view === 'as-data' ? 'value' : 'field');
+const visual = document.querySelector('.visual');
+const canvas = visual.querySelector('canvas');
+const buttons = visual.querySelectorAll('.switch button');
+visual.hidden = false;
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const showData = button.dataset.show === 'as-data';
+    data.hidden = !showData;
+    canvas.hidden = showData;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
   });
-  latest = move;
-  move.ready.catch(() => {}); // a second click can cut the first one short
-  move.finished.finally(() => { if (latest === move) nameParts(); });
-});
+}
+
+// Sample a tube around a trefoil. Each ring lies perpendicular to the curve.
+function drawKnot() {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const { cos, sin, PI, hypot } = Math;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const points = [];
+  const background = getComputedStyle(document.body).backgroundColor;
+  const angle = .42;
+  for (let i = 0; i < 360; i++) {
+    const t = i * 2 * PI / 360;
+    const x = sin(t) + 2 * sin(2*t);
+    const y = cos(t) - 2 * cos(2*t);
+    const z = -sin(3*t);
+    const dx = cos(t) + 4 * cos(2*t);
+    const dy = -sin(t) + 4 * sin(2*t);
+    const dz = -3 * cos(3*t);
+    const length = hypot(dx, dy);
+    const tilt = Math.atan2(dz, length);
+    for (let j = 0; j < 52; j++) {
+      const u = j * 2 * PI / 52;
+      const a = (dy*cos(u) + dx*sin(tilt)*sin(u)) / length;
+      const b = (-dx*cos(u) + dy*sin(tilt)*sin(u)) / length;
+      const c = -cos(tilt)*sin(u);
+      const px = x + .85*a;
+      const py = y + .85*b;
+      const pz = z + .85*c;
+      const X = 595 + 123*(px*cos(angle) - py*sin(angle));
+      const Y = 461 + 113*(px*sin(angle) + py*cos(angle));
+      points.push({x:X, y:Y, z:pz, light:(c-a*.4-b*.4)});
+    }
+  }
+  points.sort((a,b) => a.z-b.z);
+  for (const p of points) {
+    const depth = (p.z+2)/4;
+    const tone = (dark ? 57 : 38) + 14*depth + 11*p.light;
+    // Mask points on the back of the surface to make each crossing readable.
+    ctx.fillStyle = background;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 6, 0, 2*PI);
+    ctx.fill();
+    ctx.fillStyle = 'hsl(228 95% ' + Math.round(tone) + '%)';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.9 + depth*1.9, 0, 2*PI);
+    ctx.fill();
+  }
+}
+drawKnot();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawKnot);
 
 // Reveal pictures once, as they scroll into view. Only those still below the
 // screen are held back, so nothing already visible disappears.
