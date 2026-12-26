@@ -144,9 +144,16 @@ td:last-child { font-weight: 600; white-space: nowrap; }
 .more { display: grid; gap: 1.75rem 2rem; margin-top: clamp(3.5rem, 6vw, 5rem); }
 .more a { display: block; width: fit-content; font-weight: 600; }
 
-.contact { margin-top: 1.5rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
+.contact {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
+  flex-direction: column;
+  align-items: flex-start;
+}
+.contact a { display: flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
 
 @media (min-width: 52rem) {
+  .contact { flex-direction: row; }
   .rows > * { grid-template-columns: 1fr 2fr; }
   .project { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-top: 5rem; }
   .more { grid-template-columns: 1fr 1fr; }
