@@ -89,6 +89,25 @@ if (typeof emailOptions.showModal === 'function') {
   });
 }
 
+// Watch each preview as a unit, independent of the image reveal animation.
+// Keep it in color while it overlaps the middle third of the viewport.
+if ('IntersectionObserver' in window) {
+  const previews = document.querySelectorAll('.preview');
+  let colorObserver;
+  const watchPreviews = () => {
+    colorObserver?.disconnect();
+    const inset = Math.round(window.innerHeight / 3);
+    colorObserver = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('grayscale', !isIntersecting);
+      }
+    }, { rootMargin: `-${inset}px 0px` });
+    for (const preview of previews) colorObserver.observe(preview);
+  };
+  watchPreviews();
+  window.addEventListener('resize', watchPreviews);
+}
+
 // Reveal pictures once, as they scroll into view. Only those still below the
 // screen are held back, so nothing already visible disappears.
 if ('IntersectionObserver' in window && !calm.matches) {

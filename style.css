@@ -151,8 +151,11 @@ td:last-child { font-weight: 600; white-space: nowrap; }
 .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2rem; margin-top: 3.5rem; }
 .project p { margin-top: .6rem; max-width: 34rem; }
 .links, .contact { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.preview { align-self: start; }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 1.25rem; }
-#paisapilot img { filter: grayscale(100%); }
+@media screen {
+  .preview.grayscale { filter: grayscale(100%); }
+}
 .chart { background: var(--sheet); padding: 1.5rem clamp(1rem, 3vw, 2rem); margin: 0; }
 .chart svg { width: 100%; }
 .chart path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -196,6 +199,7 @@ td:last-child { font-weight: 600; white-space: nowrap; }
 }
 /* Motion */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .preview { transition: filter .4s ease-in-out; }
   .waiting { clip-path: inset(0 0 100% 0); }
   .chart .waiting { clip-path: inset(0 100% 0 0); }
   .revealed { animation: scan .9s cubic-bezier(.6, 0, .2, 1) both; }
